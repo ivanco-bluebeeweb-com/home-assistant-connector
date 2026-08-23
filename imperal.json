@@ -1,0 +1,4510 @@
+{
+  "manifest_schema_version": 3,
+  "sdk_version": "5.11.0",
+  "app_id": "home-assistant-connector",
+  "version": "0.1.0",
+  "name": "Home Assistant",
+  "description": "Connect your own Home Assistant instance to inspect devices, entities, automations and energy data, run explicit services, and improve smart-home reliability.",
+  "icon": "icon.svg",
+  "actions_explicit": true,
+  "system": false,
+  "capabilities": [
+    "home_assistant:read",
+    "home_assistant:write"
+  ],
+  "tools": [
+    {
+      "name": "connect_home_assistant",
+      "description": "Connect a user-owned Home Assistant instance with a long-lived access token after verifying its API.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.provider.connected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "base_url": {
+            "description": "Home Assistant URL, e.g. https://home.example.com",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "access_token": {
+            "description": "A Home Assistant long-lived access token",
+            "minLength": 20,
+            "title": "Access Token",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Label",
+            "type": "string"
+          },
+          "allow_private_http": {
+            "default": false,
+            "description": "Allow HTTP only for a private-network or localhost instance",
+            "title": "Allow Private Http",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "base_url",
+          "access_token"
+        ],
+        "title": "ConnectHomeAssistantParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "A connection reference without its access token.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "title": "HomeAssistantConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.connected",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "disconnect_home_assistant",
+      "description": "Disconnect a Home Assistant instance: deletes only Imperal's stored token and changes nothing in Home Assistant.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.provider.disconnected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ConnectionIdParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "A connection reference without its access token.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "title": "HomeAssistantConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.disconnected",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_connections",
+      "description": "List connected Home Assistant instances without exposing access tokens.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantConnection": {
+            "description": "A connection reference without its access token.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "connected": {
+                "default": false,
+                "title": "Connected",
+                "type": "boolean"
+              },
+              "base_url": {
+                "default": "",
+                "title": "Base Url",
+                "type": "string"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              }
+            },
+            "title": "HomeAssistantConnection",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A safe collection of connection references.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantConnection"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantConnections",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.connections.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_home_assistant_config",
+      "description": "Read the connected Home Assistant instance configuration and version metadata.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ConnectionIdParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "Safe Home Assistant configuration metadata.",
+        "properties": {
+          "id": {
+            "default": "home_assistant_config",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Home Assistant configuration",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantConfig",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.config.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_entities",
+      "description": "List Home Assistant entities, optionally limited to a domain such as light, sensor, climate or automation.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantEntity": {
+            "description": "A normalized state entity.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              },
+              "entity_id": {
+                "default": "",
+                "title": "Entity Id",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              }
+            },
+            "title": "HomeAssistantEntity",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded list of normalized state entities.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantEntity"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantEntityList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.entities.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_entity",
+      "description": "Read the current state and attributes of one explicit Home Assistant entity.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id"
+        ],
+        "title": "EntityParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "A normalized state entity.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "entity_id": {
+            "default": "",
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "title": "HomeAssistantEntity",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.entity.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "set_entity_state",
+      "description": "Set the state of one explicit Home Assistant entity. Prefer call_home_assistant_service for real device control.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.entity.state_changed"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "state": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "State",
+            "type": "string"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "title": "Attributes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id",
+          "state"
+        ],
+        "title": "SetStateParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "A normalized state entity.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "entity_id": {
+            "default": "",
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "title": "HomeAssistantEntity",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.entity.state_set",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_home_assistant_services",
+      "description": "List available Home Assistant services, optionally for one domain.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded Home Assistant service catalogue.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantServices",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.services.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "call_home_assistant_service",
+      "description": "Call one explicit Home Assistant domain.service with structured service data. This can cause physical changes, so entity targets must be explicit in service_data.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.service.called"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "domain": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Domain",
+            "type": "string"
+          },
+          "service": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Service",
+            "type": "string"
+          },
+          "service_data": {
+            "additionalProperties": true,
+            "title": "Service Data",
+            "type": "object"
+          },
+          "return_response": {
+            "default": false,
+            "title": "Return Response",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "connection_id",
+          "domain",
+          "service"
+        ],
+        "title": "ServiceCallParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.service.called",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_automations",
+      "description": "List Home Assistant automations and their enabled state.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantEntity": {
+            "description": "A normalized state entity.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              },
+              "entity_id": {
+                "default": "",
+                "title": "Entity Id",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              }
+            },
+            "title": "HomeAssistantEntity",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded list of normalized state entities.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantEntity"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantEntityList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.automations.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "set_automation_enabled",
+      "description": "Enable or disable one explicit Home Assistant automation entity.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.automation.toggled"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id",
+          "enabled"
+        ],
+        "title": "AutomationToggleParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.automation.toggled",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "trigger_automation",
+      "description": "Trigger one explicit Home Assistant automation immediately, optionally bypassing its enabled condition.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.automation.triggered"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id"
+        ],
+        "title": "EntityParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.automation.triggered",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_scenes",
+      "description": "List available Home Assistant scenes.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantEntity": {
+            "description": "A normalized state entity.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              },
+              "entity_id": {
+                "default": "",
+                "title": "Entity Id",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              }
+            },
+            "title": "HomeAssistantEntity",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded list of normalized state entities.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantEntity"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantEntityList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.scenes.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "activate_scene",
+      "description": "Activate one explicit Home Assistant scene.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.scene.activated"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id"
+        ],
+        "title": "EntityParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.scene.activated",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_scripts",
+      "description": "List Home Assistant scripts and their current state.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 100,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "domain": {
+            "default": "",
+            "maxLength": 80,
+            "title": "Domain",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantEntity": {
+            "description": "A normalized state entity.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              },
+              "entity_id": {
+                "default": "",
+                "title": "Entity Id",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              }
+            },
+            "title": "HomeAssistantEntity",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded list of normalized state entities.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantEntity"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantEntityList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.scripts.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "run_script",
+      "description": "Run one explicit Home Assistant script.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.script.run"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id"
+        ],
+        "title": "EntityParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.script.run",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_entity_history",
+      "description": "Read bounded state history for one Home Assistant entity over an explicit ISO 8601 range.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "start_time": {
+            "description": "ISO 8601 start time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "end_time": {
+            "default": "",
+            "description": "Optional ISO 8601 end time",
+            "title": "End Time",
+            "type": "string"
+          },
+          "minimal_response": {
+            "default": true,
+            "title": "Minimal Response",
+            "type": "boolean"
+          },
+          "no_attributes": {
+            "default": true,
+            "title": "No Attributes",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id",
+          "start_time"
+        ],
+        "title": "HistoryParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded normalized history or logbook result.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantHistory",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.history.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_logbook",
+      "description": "Read Home Assistant logbook events for an explicit ISO 8601 range and optional entity.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "start_time": {
+            "description": "ISO 8601 start time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "end_time": {
+            "default": "",
+            "description": "Optional ISO 8601 end time",
+            "title": "End Time",
+            "type": "string"
+          },
+          "entity_id": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Entity Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "start_time"
+        ],
+        "title": "LogbookParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded normalized history or logbook result.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantHistory",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.logbook.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_statistics",
+      "description": "Read Home Assistant long-term statistics for explicitly selected statistic IDs and time range.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "statistic_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Statistic Ids",
+            "type": "array"
+          },
+          "start_time": {
+            "description": "ISO 8601 start time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "end_time": {
+            "description": "ISO 8601 end time",
+            "title": "End Time",
+            "type": "string"
+          },
+          "period": {
+            "default": "hour",
+            "enum": [
+              "5minute",
+              "hour",
+              "day",
+              "week",
+              "month"
+            ],
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "statistic_ids",
+          "start_time",
+          "end_time"
+        ],
+        "title": "StatisticsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded selected-statistics result.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantStatistics",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.statistics.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_calendar_events",
+      "description": "List events from one explicit Home Assistant calendar entity over an ISO 8601 range.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "start_time": {
+            "description": "ISO 8601 start time",
+            "title": "Start Time",
+            "type": "string"
+          },
+          "end_time": {
+            "description": "ISO 8601 end time",
+            "title": "End Time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id",
+          "start_time",
+          "end_time"
+        ],
+        "title": "CalendarEventsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded calendar event collection.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantCalendarEvents",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.calendar.events_listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "list_todo_items",
+      "description": "List to-do items from one explicit Home Assistant todo entity.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "all",
+            "enum": [
+              "needs_action",
+              "completed",
+              "all"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id"
+        ],
+        "title": "TodoItemsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A bounded todo item collection.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "HomeAssistantTodoItems",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.todo.items_listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "create_todo_item",
+      "description": "Create a to-do item in one explicit Home Assistant todo entity.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "home_assistant.todo.item_created"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "entity_id": {
+            "maxLength": 255,
+            "minLength": 3,
+            "title": "Entity Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "all",
+            "enum": [
+              "needs_action",
+              "completed",
+              "all"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Description",
+            "type": "string"
+          },
+          "due": {
+            "default": "",
+            "maxLength": 64,
+            "title": "Due",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id",
+          "entity_id",
+          "summary"
+        ],
+        "title": "TodoCreateParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "description": "The non-secret result envelope from an explicit Home Assistant service call.",
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantServiceResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.todo.item_created",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "get_smart_home_health_report",
+      "description": "Build a read-only smart-home health report for unavailable entities, low batteries, unknown states and domain distribution.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "stale_after_hours": {
+            "default": 48,
+            "maximum": 720,
+            "minimum": 1,
+            "title": "Stale After Hours",
+            "type": "integer"
+          },
+          "battery_low_percent": {
+            "default": 20,
+            "maximum": 99,
+            "minimum": 1,
+            "title": "Battery Low Percent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "HealthReportParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A read-only entity and device health report.",
+        "properties": {
+          "id": {
+            "default": "smart_home_health",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Smart-home health report",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "healthy": {
+            "default": false,
+            "title": "Healthy",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantHealthReport",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.health_report.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "find_entity_data_gaps",
+      "description": "Find entity records missing explicitly selected non-sensitive metadata fields.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "fields_to_check": {
+            "items": {
+              "enum": [
+                "friendly_name",
+                "device_class",
+                "area_id"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Fields To Check",
+            "type": "array"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "DataGapsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A read-only entity metadata completeness report.",
+        "properties": {
+          "id": {
+            "default": "entity_data_gaps",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Entity data-gap report",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "healthy": {
+            "default": false,
+            "title": "Healthy",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantDataGapReport",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.data_gaps.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    },
+    {
+      "name": "audit_home_assistant_connection",
+      "description": "Run a read-only Home Assistant connection audit covering configuration, states and service availability.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ConnectionIdParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "HomeAssistantRecord": {
+            "description": "A safe, normalized Home Assistant record returned by an action.",
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "default": "",
+                "title": "Status",
+                "type": "string"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "HomeAssistantRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "description": "A read-only connection availability audit.",
+        "properties": {
+          "id": {
+            "default": "home_assistant_audit",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Home Assistant connection audit",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "healthy": {
+            "default": false,
+            "title": "Healthy",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/HomeAssistantRecord"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "HomeAssistantAudit",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "home-assistant-connector.audit.completed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "home_assistant"
+    }
+  ],
+  "signals": [],
+  "schedules": [],
+  "required_scopes": [],
+  "icon_size_bytes": 472,
+  "lifecycle": {
+    "health_check": {
+      "interval_sec": 60
+    }
+  },
+  "secrets": [
+    {
+      "name": "home_assistant_connections",
+      "description": "Vault-encrypted JSON array of user-owned Home Assistant connections and long-lived access tokens.",
+      "required": false,
+      "write_mode": "both",
+      "max_bytes": 65536,
+      "scope": "user",
+      "rotation_hint_days": 90
+    }
+  ],
+  "panels": [
+    {
+      "panel_id": "secrets",
+      "slot": "right",
+      "title": "Secrets",
+      "tree": {},
+      "icon": "KeyRound",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "home_assistant_sidebar",
+      "slot": "left",
+      "title": "Home Assistant",
+      "tree": {},
+      "icon": "🏠",
+      "refresh": "manual",
+      "center_overlay": false,
+      "default_width": 320,
+      "min_width": 260,
+      "max_width": 420
+    },
+    {
+      "panel_id": "home_assistant_connect_help",
+      "slot": "center",
+      "title": "How to connect Home Assistant",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "home_assistant_home",
+      "slot": "center",
+      "title": "Home Assistant",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "home_assistant_settings",
+      "slot": "center",
+      "title": "Home Assistant settings",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": false
+    }
+  ]
+}
