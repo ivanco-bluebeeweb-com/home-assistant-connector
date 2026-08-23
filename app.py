@@ -5,7 +5,7 @@ from imperal_sdk import ChatExtension, Extension
 
 ext = Extension(
     "home-assistant-connector",
-    version="0.1.0",
+    version="1.0.0",
     display_name="Home Assistant",
     description=(
         "Connect your own Home Assistant instance to inspect devices, entities, "

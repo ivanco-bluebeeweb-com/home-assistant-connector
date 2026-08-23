@@ -2,7 +2,7 @@
   "manifest_schema_version": 3,
   "sdk_version": "5.11.0",
   "app_id": "home-assistant-connector",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "name": "Home Assistant",
   "description": "Connect your own Home Assistant instance to inspect devices, entities, automations and energy data, run explicit services, and improve smart-home reliability.",
   "icon": "icon.svg",

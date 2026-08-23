@@ -5,8 +5,8 @@
 - Repository: https://github.com/ivanco-bluebeeweb-com/home-assistant-connector
 - Branch: `main`
 - Extension ID: `home-assistant-connector`
-- Version: `0.1.0`
-- Public source SHA: `a5158580119ffb881ddbc9fa64e6bd0ea6013401`
+- Version: `1.0.0`
+- Public source SHA: updated after the release-version commit
 
 ## Verified locally
 

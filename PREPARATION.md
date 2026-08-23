@@ -1,6 +1,6 @@
 # Home Assistant Connector — Preparation
 
-**Version:** 0.1.0
+**Version:** 1.0.0
 **Date:** 2026-08-23
 **Product owner:** Imperal Cloud
 
