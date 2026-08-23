@@ -2,10 +2,11 @@
 
 ## Release target
 
-- Repository: pending public GitHub creation
+- Repository: https://github.com/ivanco-bluebeeweb-com/home-assistant-connector
 - Branch: `main`
 - Extension ID: `home-assistant-connector`
 - Version: `0.1.0`
+- Public source SHA: `a5158580119ffb881ddbc9fa64e6bd0ea6013401`
 
 ## Verified locally
 
@@ -16,14 +17,11 @@
 - `imperal validate .`: 0 errors and 0 warnings.
 - Function registration/pricing consistency: 25 functions and 25 price records.
 - Capability boundary checks cover HTTPS/private HTTP controls, unsafe paths, absent tokens and normalized HTTP failures.
+- Local and public `main` branch SHA were verified identical.
 
-## Required release sequence
+## Required Imperal sequence
 
-1. Create a public GitHub repository and push the reviewed source on `main`.
-2. Verify no token or local virtual environment is tracked.
-3. Register the Marketplace app using the public Git URL.
-4. Deploy the pushed `main` revision to Imperal.
-5. Apply and verify the committed per-action pricing.
-6. Submit the deployed app for Marketplace review.
-
-No Imperal deployment or review submission may precede the public Git push.
+1. Register the Marketplace app using the GitHub repository URL above.
+2. Deploy the pushed `main` revision to Imperal.
+3. Apply and verify the committed per-action pricing.
+4. Submit the deployed app for Marketplace review.
