@@ -6,7 +6,7 @@
 - Branch: `main`
 - Extension ID: `home-assistant-connector`
 - Version: `1.0.0`
-- Public source SHA: updated after the release-version commit
+- Public source SHA: `7772dd98fbac5e9de13685614866ba424dcfbd76`
 
 ## Verified locally
 
