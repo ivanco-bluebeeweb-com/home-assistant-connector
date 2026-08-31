@@ -18,6 +18,8 @@ class HomeAssistantRecord(sdl.Entity):
 
 class HomeAssistantRecordList(sdl.Entity):
     """A bounded collection of safe Home Assistant records."""
+    id: str = ""
+    title: str = ""
     records: list[HomeAssistantRecord] = Field(default_factory=list)
     count: int = 0
     detail: str = ""
