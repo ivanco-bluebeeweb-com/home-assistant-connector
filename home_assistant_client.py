@@ -11,6 +11,10 @@ import httpx
 class HomeAssistantAPIError(RuntimeError):
     """Normalized provider error safe to return to an Imperal user."""
 
+    def __init__(self, message: str, retryable: bool = False):
+        super().__init__(message)
+        self.retryable = retryable
+
 
 def normalize_base_url(value: str, allow_private_http: bool = False) -> str:
     raw = value.strip().rstrip("/")
@@ -57,6 +61,11 @@ async def request(
             response = await client.request(method, url, headers=_headers(connection), params=params, json=payload)
     except httpx.HTTPError as error:
         raise HomeAssistantAPIError(f"Could not reach Home Assistant: {error.__class__.__name__}.") from error
+    if response.status_code == 429:
+        raise HomeAssistantAPIError("Home Assistant's own rate limit was hit. Try again shortly.", retryable=True)
+    if response.status_code >= 500:
+        detail = response.text.strip()[:500]
+        raise HomeAssistantAPIError(f"Home Assistant had a server-side problem (HTTP {response.status_code}){': ' + detail if detail else ''}.", retryable=True)
     if response.status_code >= 400:
         detail = response.text.strip()[:500]
         raise HomeAssistantAPIError(f"Home Assistant returned HTTP {response.status_code}{': ' + detail if detail else ''}")

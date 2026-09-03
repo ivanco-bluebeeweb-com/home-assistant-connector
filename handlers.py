@@ -78,12 +78,12 @@ async def connect_home_assistant(ctx, params: ConnectHomeAssistantParams) -> Act
     try:
         base_url = ha.normalize_base_url(params.base_url, params.allow_private_http)
     except ha.HomeAssistantAPIError as exc:
-        return ActionResult.error(str(exc), code="HOME_ASSISTANT_URL_INVALID")
+        return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_URL_INVALID")
     connection = {"id": str(uuid.uuid4()), "label": params.label.strip(), "base_url": base_url, "access_token": params.access_token}
     try:
         config = await ha.get(connection, "config")
     except ha.HomeAssistantAPIError as exc:
-        return ActionResult.error(str(exc), code="HOME_ASSISTANT_CONNECTION_REJECTED")
+        return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_CONNECTION_REJECTED")
     connection["instance_name"] = str(config.get("location_name") or config.get("name") or "Home Assistant") if isinstance(config, dict) else "Home Assistant"
     connections = await _load_connections(ctx)
     connections.append(connection)
@@ -115,7 +115,7 @@ async def get_home_assistant_config(ctx, params: ConnectionIdParams) -> ActionRe
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, "config")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success(payload, "Home Assistant configuration loaded.")
 
 
@@ -125,7 +125,7 @@ async def list_entities(ctx, params: ListParams) -> ActionResult:
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, "states")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     entities = [_entity_summary(row) for row in _states(payload, params.domain, params.limit)]
     return ActionResult.success({"entities": entities, "count": len(entities), "domain": params.domain}, f"Loaded {len(entities)} entity state(s).")
 
@@ -136,7 +136,7 @@ async def get_entity(ctx, params: EntityParams) -> ActionResult:
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, f"states/{params.entity_id}")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success(_entity_summary(payload if isinstance(payload, dict) else {}), "Entity state loaded.")
 
 
@@ -147,7 +147,7 @@ async def set_entity_state(ctx, params: SetStateParams) -> ActionResult:
     if error: return error
     body = {"state": params.state, "attributes": params.attributes}
     try: payload = await ha.post(connection, f"states/{params.entity_id}", body)
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success(_entity_summary(payload if isinstance(payload, dict) else {}), "Entity state set.")
 
 
@@ -157,7 +157,7 @@ async def list_home_assistant_services(ctx, params: ListParams) -> ActionResult:
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, "services")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     services = [row for row in (payload if isinstance(payload, list) else []) if not params.domain or str(row.get("domain")) == params.domain]
     return ActionResult.success({"services": services[:params.limit], "count": len(services[:params.limit])}, "Available Home Assistant services loaded.")
 
@@ -168,7 +168,7 @@ async def call_home_assistant_service(ctx, params: ServiceCallParams) -> ActionR
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.post(connection, f"services/{params.domain}/{params.service}", params.service_data, params={"return_response": "true"} if params.return_response else None)
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success({"domain": params.domain, "service": params.service, "result": payload}, f"Called {params.domain}.{params.service}.")
 
 
@@ -231,7 +231,7 @@ async def get_entity_history(ctx, params: HistoryParams) -> ActionResult:
     query = {"filter_entity_id": params.entity_id, "minimal_response": str(params.minimal_response).lower(), "no_attributes": str(params.no_attributes).lower()}
     if params.end_time: query["end_time"] = params.end_time
     try: payload = await ha.get(connection, f"history/period/{params.start_time}", query)
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success({"entity_id": params.entity_id, "history": payload}, "Entity history loaded.")
 
 
@@ -243,7 +243,7 @@ async def get_logbook(ctx, params: LogbookParams) -> ActionResult:
     query = {"end_time": params.end_time} if params.end_time else {}
     if params.entity_id: query["entity"] = params.entity_id
     try: payload = await ha.get(connection, f"logbook/{params.start_time}", query)
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success({"events": payload if isinstance(payload, list) else []}, "Logbook loaded.")
 
 
@@ -254,7 +254,7 @@ async def get_statistics(ctx, params: StatisticsParams) -> ActionResult:
     if error: return error
     query = {"start_time": params.start_time, "end_time": params.end_time, "statistic_ids": ",".join(params.statistic_ids), "period": params.period}
     try: payload = await ha.get(connection, "statistics/during-period", query)
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success({"statistics": payload, "statistic_ids": params.statistic_ids}, "Statistics loaded.")
 
 
@@ -264,7 +264,7 @@ async def list_calendar_events(ctx, params: CalendarEventsParams) -> ActionResul
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, f"calendars/{params.entity_id}", {"start": params.start_time, "end": params.end_time})
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     return ActionResult.success({"events": payload if isinstance(payload, list) else []}, "Calendar events loaded.")
 
 
@@ -290,7 +290,7 @@ async def get_smart_home_health_report(ctx, params: HealthReportParams) -> Actio
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, "states")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     rows = _states(payload, limit=500)
     unavailable = [row.get("entity_id") for row in rows if row.get("state") in {"unavailable", "unknown"}]
     batteries = []
@@ -312,7 +312,7 @@ async def find_entity_data_gaps(ctx, params: DataGapsParams) -> ActionResult:
     connection, error = await _require(ctx, params.connection_id)
     if error: return error
     try: payload = await ha.get(connection, "states")
-    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), code="HOME_ASSISTANT_API_ERROR")
+    except ha.HomeAssistantAPIError as exc: return ActionResult.error(str(exc), retryable=getattr(exc, "retryable", False), code="HOME_ASSISTANT_API_ERROR")
     gaps = []
     for row in _states(payload, limit=500):
         attributes = row.get("attributes") if isinstance(row.get("attributes"), dict) else {}

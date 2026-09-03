@@ -8,8 +8,7 @@ import handlers as h
 
 
 def _settings_button() -> ui.UINode:
-    return ui.Button("App settings", variant="secondary", size="sm", full_width=True,
-                     on_click=ui.Call("__panel__home_assistant_settings"))
+    return ui.Button("App settings", variant="secondary", size="sm", on_click=ui.Call("__panel__home_assistant_settings"))
 
 
 def _connection_rows(connections: list[dict]) -> ui.UINode:
